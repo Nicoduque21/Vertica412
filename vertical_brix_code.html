@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Marketing Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0C;
+  --bg2:#111111;
+  --orange:#FF4500;
+  --orange2:#FF6A35;
+  --white:#FFFFFF;
+  --gray:#888888;
+  --gray2:#333333;
+  --gray3:#1A1A1A;
+  --disp:'Barlow Condensed',sans-serif;
+  --body:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--body);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block}
+
+/* ── PIXEL DOT PATTERN (signature element) ── */
+.dot-pattern{
+  position:absolute;pointer-events:none;
+  display:grid;gap:5px;
+  grid-template-columns:repeat(var(--cols,8),8px);
+}
+.dot-pattern span{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--orange);
+  opacity:var(--op,0.6);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;height:64px;
+  transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+nav.stuck{background:rgba(12,12,12,.95);backdrop-filter:blur(12px);border-color:var(--gray2)}
+.nav-logo{height:32px}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--orange);color:var(--white)!important;
+  padding:9px 24px;clip-path:polygon(6px 0%,100% 0%,100% calc(100% - 6px),calc(100% - 6px) 100%,0% 100%,0% 6px);
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--orange2)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hbg span{display:block;width:22px;height:2px;background:var(--white);transition:.3s}
+
+/* ── TICKER ── */
+.ticker-outer{
+  overflow:hidden;
+  border-top:1px solid var(--gray2);
+  border-bottom:1px solid var(--gray2);
+  background:var(--orange);
+  padding:10px 0;
+  position:relative;z-index:2;
+}
+.ticker-track{
+  display:flex;width:max-content;
+  animation:tick 20s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{
+  display:flex;align-items:center;gap:16px;
+  padding:0 28px;white-space:nowrap;
+  font-family:var(--disp);font-size:13px;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--white);
+}
+.ticker-sep{color:rgba(255,255,255,.4);font-size:18px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;padding-top:64px;
+  display:grid;grid-template-rows:1fr auto;
+  position:relative;overflow:hidden;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:80px 56px 60px;
+  position:relative;z-index:1;
+  gap:40px;
+}
+.hero-left{}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:28px;
+}
+.hero-label::before{content:'';width:28px;height:2px;background:var(--orange)}
+.hero-h1{
+  font-family:var(--disp);
+  font-size:clamp(64px,8vw,108px);
+  font-weight:900;line-height:.9;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin-bottom:32px;
+}
+.hero-h1 .stroke{
+  -webkit-text-stroke:2px var(--white);
+  color:transparent;
+}
+.hero-h1 .orange{color:var(--orange)}
+.hero-desc{
+  font-size:15px;font-weight:300;color:var(--gray);
+  line-height:1.8;max-width:420px;margin-bottom:40px;
+}
+.hero-desc strong{color:var(--white);font-weight:500}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-orange{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--orange);color:var(--white);
+  padding:14px 32px;
+  clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);
+  font-family:var(--disp);font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,transform .15s;
+}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn-line{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--gray2);color:var(--gray);
+  padding:14px 28px;
+  font-family:var(--disp);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:border-color .2s,color .2s;
+}
+.btn-line:hover{border-color:var(--orange);color:var(--white)}
+/* hero right — floating device mockup */
+.hero-right{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:500px;
+}
+.device-wrap{
+  position:relative;width:320px;height:420px;
+}
+/* laptop outline */
+.laptop{
+  position:absolute;
+  width:300px;height:200px;
+  background:var(--gray3);
+  border:2px solid var(--gray2);
+  border-radius:8px 8px 0 0;
+  bottom:80px;left:10px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.laptop-screen{
+  width:calc(100% - 8px);height:calc(100% - 8px);
+  background:linear-gradient(135deg,#1a1a1a,#0c0c0c);
+  display:flex;align-items:center;justify-content:center;
+}
+.laptop-screen-content{
+  text-align:center;
+}
+.laptop-screen-content .l-logo{
+  font-family:var(--disp);font-size:11px;font-weight:800;
+  letter-spacing:.2em;color:var(--orange);margin-bottom:6px;
+}
+.laptop-screen-content .l-bar{
+  width:60px;height:2px;background:var(--orange);margin:0 auto 8px;
+}
+.laptop-screen-content .l-lines{display:flex;flex-direction:column;gap:3px;align-items:center}
+.laptop-screen-content .l-line{height:2px;background:var(--gray2);border-radius:1px}
+.laptop-base{
+  position:absolute;bottom:66px;left:0;right:0;
+  height:14px;background:var(--gray2);border-radius:0 0 4px 4px;
+}
+.laptop-foot{
+  position:absolute;bottom:60px;left:50%;transform:translateX(-50%);
+  width:120px;height:6px;background:var(--gray3);border-radius:0 0 4px 4px;
+}
+/* phone */
+.phone{
+  position:absolute;
+  width:90px;height:160px;
+  background:var(--gray3);
+  border:2px solid var(--gray2);
+  border-radius:14px;
+  bottom:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.phone-screen{
+  width:calc(100% - 6px);height:calc(100% - 6px);
+  background:linear-gradient(160deg,#1a1a1a,#0c0c0c);
+  border-radius:11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;
+}
+.phone-screen .p-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;margin-bottom:4px}
+.phone-screen .p-line{height:2px;background:var(--gray2);border-radius:1px;width:100%}
+.phone-screen .p-line.accent{background:var(--orange);width:60%}
+/* orange cube/shape */
+.cube{
+  position:absolute;top:20px;right:10px;
+  width:120px;height:120px;
+  background:var(--orange);
+  clip-path:polygon(20% 0%,100% 0%,100% 80%,80% 100%,0% 100%,0% 20%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-size:28px;font-weight:900;color:white;
+  opacity:.9;
+}
+/* dot patterns hero */
+.hero-dots-tl{top:80px;left:0;--cols:6;--op:.3}
+.hero-dots-br{bottom:100px;right:40px;--cols:8;--op:.2}
+
+/* stats strip */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--gray2);
+  position:relative;z-index:1;
+}
+.h-stat{
+  padding:24px 56px;border-right:1px solid var(--gray2);
+}
+.h-stat:last-child{border-right:none}
+.h-stat-n{
+  font-family:var(--disp);font-size:42px;font-weight:900;
+  color:var(--white);line-height:1;
+}
+.h-stat-n span{color:var(--orange)}
+.h-stat-l{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* ── SECTION COMMON ── */
+.sec{padding:100px 56px;position:relative;overflow:hidden}
+.sec-eye{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.sec-h{
+  font-family:var(--disp);
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;text-transform:uppercase;
+  line-height:.95;letter-spacing:-.01em;
+  margin-bottom:20px;
+}
+.sec-sub{font-size:15px;font-weight:300;color:var(--gray);line-height:1.8;max-width:500px;margin-bottom:56px}
+
+/* ── SERVICES (dark grid) ── */
+#servicios{background:var(--bg2)}
+.services-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border:1px solid var(--gray2);background:var(--gray2);gap:1px;
+}
+.svc{
+  background:var(--bg2);padding:44px 40px;
+  position:relative;overflow:hidden;
+  transition:background .25s;
+}
+.svc:hover{background:#161616}
+.svc-num{
+  font-family:var(--disp);font-size:72px;font-weight:900;
+  color:var(--gray3);line-height:1;
+  position:absolute;top:20px;right:24px;
+  pointer-events:none;user-select:none;
+}
+.svc-icon{font-size:28px;margin-bottom:16px}
+.svc-name{
+  font-family:var(--disp);font-size:24px;font-weight:800;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.svc-bar{width:32px;height:3px;background:var(--orange);margin-bottom:14px;transition:width .3s}
+.svc:hover .svc-bar{width:60px}
+.svc-desc{font-size:14px;font-weight:300;color:var(--gray);line-height:1.75;margin-bottom:18px}
+.svc-price{font-family:var(--disp);font-size:15px;font-weight:800;color:var(--orange);letter-spacing:.04em}
+
+/* ── PORTAFOLIO ── */
+#portafolio{background:var(--bg);padding-bottom:0}
+.port-header{padding:0 56px 60px}
+.port-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--gray2);
+}
+.port-card{
+  position:relative;aspect-ratio:9/16;max-height:460px;
+  background:var(--gray3);overflow:hidden;cursor:pointer;
+}
+.port-card-inner{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;background:linear-gradient(160deg,var(--gray3),#1e1e1e);
+  transition:transform .5s ease;
+}
+.port-card:hover .port-card-inner{transform:scale(1.05)}
+.port-emoji{font-size:36px;opacity:.25}
+.port-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(255,69,0,.08) 60%,transparent 100%);
+  opacity:0;transition:opacity .3s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+}
+.port-card.show .port-overlay,.port-card:hover .port-overlay{opacity:1}
+.port-tag{
+  display:inline-block;background:var(--orange);color:white;
+  font-family:var(--disp);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 9px;clip-path:polygon(4px 0%,100% 0%,100% calc(100% - 4px),calc(100% - 4px) 100%,0% 100%,0% 4px);
+  margin-bottom:7px;width:fit-content;
+}
+.port-tag.dim{background:var(--gray2);color:var(--gray)}
+.port-title{font-family:var(--disp);font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:3px}
+.port-meta{font-size:11px;color:rgba(255,255,255,.4)}
+
+/* ── NICHOS ── */
+#nichos{background:var(--orange);padding:80px 56px}
+#nichos .sec-eye{color:rgba(0,0,0,.5)}
+#nichos .sec-h{color:var(--white)}
+.nichos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(0,0,0,.15);
+}
+.nicho{
+  background:var(--orange);padding:36px 28px;
+  border-bottom:3px solid transparent;
+  transition:background .2s,border-color .2s;
+  cursor:default;
+}
+.nicho:hover{background:rgba(0,0,0,.12);border-color:var(--white)}
+.nicho-icon{font-size:26px;margin-bottom:14px}
+.nicho-name{
+  font-family:var(--disp);font-size:18px;font-weight:800;
+  text-transform:uppercase;color:var(--white);margin-bottom:6px;
+}
+.nicho-desc{font-size:13px;color:rgba(255,255,255,.7);line-height:1.65}
+.nicho-stat{
+  margin-top:14px;font-family:var(--disp);font-size:11px;
+  font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+}
+.nicho-stat.active{color:rgba(255,255,255,.9)}
+
+/* ── PRECIOS ── */
+#precios{background:var(--bg2)}
+.precios-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--gray2);
+}
+.pc{
+  background:var(--bg2);padding:40px 32px;
+  display:flex;flex-direction:column;
+  border-top:3px solid transparent;
+  transition:border-color .3s,background .2s;
+}
+.pc:hover,.pc.feat{border-color:var(--orange)}
+.pc.feat{background:#141414}
+.pc-pop{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;min-height:16px}
+.pc-name{font-family:var(--disp);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:14px}
+.pc-price{font-family:var(--disp);font-size:52px;font-weight:900;line-height:1;margin-bottom:4px}
+.pc-price span{font-size:16px;color:var(--gray);font-weight:400}
+.pc-qty{font-size:12px;color:var(--gray);margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--gray2)}
+.pc-feats{list-style:none;flex:1;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.pc-feats li{font-size:13px;color:var(--gray);display:flex;align-items:flex-start;gap:10px}
+.ck{color:var(--orange);font-size:13px;flex-shrink:0;margin-top:1px}
+.no-ck{color:var(--gray3)}
+.pc-btn{
+  display:block;text-align:center;
+  padding:13px;
+  font-family:var(--disp);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--gray2);color:var(--gray);
+  transition:all .2s;
+  clip-path:polygon(6px 0%,100% 0%,100% calc(100% - 6px),calc(100% - 6px) 100%,0% 100%,0% 6px);
+}
+.pc.feat .pc-btn{background:var(--orange);border-color:var(--orange);color:var(--white)}
+.pc-btn:hover{border-color:var(--orange);color:var(--orange)}
+.pc.feat .pc-btn:hover{background:var(--orange2);border-color:var(--orange2);color:var(--white)}
+
+/* ── PROCESO ── */
+#proceso{background:var(--bg)}
+.proceso-list{display:flex;flex-direction:column;max-width:800px}
+.paso{
+  display:grid;grid-template-columns:80px 1fr;gap:0;
+  border-bottom:1px solid var(--gray2);
+  transition:background .2s;
+}
+.paso:last-child{border-bottom:none}
+.paso:hover{background:var(--gray3)}
+.paso-num{
+  font-family:var(--disp);font-size:48px;font-weight:900;
+  color:var(--gray2);padding:28px 0 28px 0;
+  line-height:1;transition:color .2s;
+}
+.paso:hover .paso-num{color:var(--orange)}
+.paso-content{padding:28px 32px;border-left:1px solid var(--gray2)}
+.paso-title{font-family:var(--disp);font-size:20px;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.paso-desc{font-size:13px;color:var(--gray);line-height:1.7}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--bg);padding:0}
+.contact-split{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.contact-left{
+  background:var(--orange);
+  padding:80px 56px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.contact-left .sec-eye{color:rgba(0,0,0,.45)}
+.contact-left .sec-h{color:var(--white);margin-bottom:16px;font-size:clamp(32px,4vw,56px)}
+.contact-left p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:36px;max-width:380px}
+.cbtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--orange);
+  padding:14px 28px;
+  clip-path:polygon(6px 0%,100% 0%,100% calc(100% - 6px),calc(100% - 6px) 100%,0% 100%,0% 6px);
+  font-family:var(--disp);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  transition:transform .15s;
+}
+.btn-white:hover{transform:translateY(-2px)}
+.btn-outline-w{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid rgba(255,255,255,.4);color:var(--white);
+  padding:14px 24px;
+  font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  transition:border-color .2s;
+}
+.btn-outline-w:hover{border-color:rgba(255,255,255,.9)}
+/* contact left dots */
+.cl-dots{position:absolute;bottom:-10px;right:-10px;--cols:10;--op:.2}
+.contact-right{
+  background:#0a0a0a;padding:80px 56px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.c-row{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--gray2);
+}
+.c-row:first-child{padding-top:0}
+.c-row:last-child{border-bottom:none;padding-bottom:0}
+.c-ico{
+  width:42px;height:42px;background:var(--gray3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  clip-path:polygon(6px 0%,100% 0%,100% calc(100% - 6px),calc(100% - 6px) 100%,0% 100%,0% 6px);
+}
+.c-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:4px}
+.c-val{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--white)}
+
+/* ── BIG CTA STRIP ── */
+.cta-strip{
+  background:var(--bg2);
+  border-top:1px solid var(--gray2);
+  border-bottom:1px solid var(--gray2);
+  padding:60px 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:40px;flex-wrap:wrap;
+}
+.cta-strip-h{
+  font-family:var(--disp);
+  font-size:clamp(36px,5vw,72px);
+  font-weight:900;text-transform:uppercase;
+  line-height:.95;
+}
+.cta-strip-h .stroke{-webkit-text-stroke:2px var(--white);color:transparent}
+.cta-strip-h .orange{color:var(--orange)}
+
+/* ── FOOTER ── */
+footer{
+  background:#050505;
+  border-top:1px solid var(--gray2);
+  padding:28px 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+footer img{height:26px}
+.foot-copy{font-size:12px;color:var(--gray)}
+.foot-links{display:flex;gap:24px}
+.foot-links a{font-size:12px;color:var(--gray);transition:color .2s}
+.foot-links a:hover{color:var(--orange)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:64px;left:0;right:0;
+    background:var(--bg2);border-bottom:1px solid var(--gray2);
+    padding:24px 20px;gap:20px;
+  }
+  .sec{padding:60px 20px}
+  .hero-inner{grid-template-columns:1fr;padding:60px 20px 40px}
+  .hero-right{display:none}
+  .hero-stats .h-stat{padding:20px}
+  .hero-stats{grid-template-columns:1fr}
+  .h-stat{border-right:none;border-bottom:1px solid var(--gray2)}
+  .services-grid,.nichos-grid,.precios-grid{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-split{grid-template-columns:1fr}
+  .contact-left,.contact-right{padding:60px 24px}
+  .cta-strip{flex-direction:column;padding:48px 20px;text-align:center}
+  .proceso-list{max-width:100%}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+  #nichos{padding:60px 20px}
+  .port-header{padding:0 20px 40px}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:56px}
+  .port-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero"><img src="logo_vertical.png" alt="Vertical Marketing Digital" class="nav-logo"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#nichos">Nichos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+  </ul>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-outer" style="margin-top:64px">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item">Video Marketing<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Negocios Latinos<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Real Estate<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Restaurantes<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Contratistas<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Salones<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Colorado<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Bilingüe<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Video Marketing<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Negocios Latinos<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Real Estate<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Restaurantes<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Contratistas<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Salones<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Colorado<span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Bilingüe<span class="ticker-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <!-- dot patterns -->
+    <div class="dot-pattern hero-dots-tl" style="top:90px;left:0;--cols:6;--op:.25">
+      <script>document.currentScript.parentElement.innerHTML+='<span></span>'.repeat(48)</script>
+    </div>
+
+    <div class="hero-left">
+      <div class="hero-label">Video para negocios latinos · Colorado</div>
+      <h1 class="hero-h1">
+        TU<br>
+        NEGOCIO<br>
+        MERECE<br>
+        SER <span class="orange">VISTO</span>
+      </h1>
+      <p class="hero-desc">
+        Producimos <strong>videos profesionales</strong> para redes sociales que conectan con la comunidad latina — en su idioma, en su pantalla, en su cultura.
+      </p>
+      <div class="hero-btns">
+        <a href="#portafolio" class="btn-orange">Ver portafolio →</a>
+        <a href="#contacto" class="btn-line">Consulta gratis</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Pixel dot pattern top-right -->
+      <div class="dot-pattern" style="position:absolute;top:20px;right:0;--cols:8;--op:.35">
+        <script>document.currentScript.parentElement.innerHTML+='<span></span>'.repeat(64)</script>
+      </div>
+      <div class="device-wrap">
+        <!-- Orange shape -->
+        <div class="cube">V</div>
+        <!-- Laptop -->
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="laptop-screen-content">
+              <div class="l-logo">VERTICAL</div>
+              <div class="l-bar"></div>
+              <div class="l-lines">
+                <div class="l-line" style="width:80px"></div>
+                <div class="l-line" style="width:60px"></div>
+                <div class="l-line" style="width:90px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+        <div class="laptop-foot"></div>
+        <!-- Phone -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-dot"></div>
+            <div class="p-line accent"></div>
+            <div class="p-line"></div>
+            <div class="p-line accent" style="width:40%"></div>
+            <div class="p-line"></div>
+            <div class="p-line"></div>
+          </div>
+        </div>
+      </div>
+      <!-- bottom-right dots -->
+      <div class="dot-pattern" style="position:absolute;bottom:60px;right:-10px;--cols:6;--op:.2">
+        <script>document.currentScript.parentElement.innerHTML+='<span></span>'.repeat(36)</script>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="h-stat">
+      <div class="h-stat-n">3<span>x</span></div>
+      <div class="h-stat-l">Más alcance con video</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">48<span>h</span></div>
+      <div class="h-stat-l">Entrega promedio</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">100<span>%</span></div>
+      <div class="h-stat-l">Bilingüe ES / EN</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="sec">
+  <div class="sec-eye">Lo que ofrecemos</div>
+  <h2 class="sec-h">SERVICIOS</h2>
+  <p class="sec-sub">De la idea al reel listo para publicar — todo bajo un mismo techo.</p>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🎬</div>
+      <div class="svc-name">Grabación & Edición</div>
+      <div class="svc-bar"></div>
+      <div class="svc-desc">Llegamos a tu negocio con equipo profesional. Grabamos, editamos y entregamos en 48–72 horas. Música, texto animado y subtítulos incluidos.</div>
+      <div class="svc-price">Desde $180 / video</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">📦</div>
+      <div class="svc-name">Paquetes Mensuales</div>
+      <div class="svc-bar"></div>
+      <div class="svc-desc">4 a 8 videos por mes a precio fijo. Presencia constante en redes sin que tú tengas que pensar en el contenido.</div>
+      <div class="svc-price">Desde $250 / mes</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">✂️</div>
+      <div class="svc-name">Solo Edición</div>
+      <div class="svc-bar"></div>
+      <div class="svc-desc">¿Tú grabas con tu teléfono? Nosotros transformamos ese material en un reel profesional con música, texto y subtítulos.</div>
+      <div class="svc-price">Desde $80 / video</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">📝</div>
+      <div class="svc-name">Scripts & Guiones</div>
+      <div class="svc-bar"></div>
+      <div class="svc-desc">No sabes qué decir en cámara? Escribimos el guión completo adaptado a tu negocio, tu nicho y tu audiencia latina.</div>
+      <div class="svc-price">Desde $75 / script</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio" style="background:var(--bg);padding-top:100px">
+  <div class="port-header">
+    <div class="sec-eye">Trabajo reciente</div>
+    <h2 class="sec-h">PORTAFOLIO</h2>
+    <p class="sec-sub">Videos producidos para negocios en Colorado. Listos para Instagram, TikTok y Facebook.</p>
+  </div>
+  <div class="port-grid">
+    <div class="port-card show" onclick="this.querySelector('video')&&this.querySelector('video').play()">
+      <div class="port-card-inner"><div class="port-emoji">🏠</div></div>
+      <div class="port-overlay">
+        <div class="port-tag">Real Estate</div>
+        <div class="port-title">Propiedad en Aurora, CO</div>
+        <div class="port-meta">Reel · 38 seg · Instagram</div>
+      </div>
+    </div>
+    <div class="port-card show">
+      <div class="port-card-inner"><div class="port-emoji">🏡</div></div>
+      <div class="port-overlay">
+        <div class="port-tag">Real Estate</div>
+        <div class="port-title">Tour — Lakewood</div>
+        <div class="port-meta">Reel · 45 seg · TikTok / IG</div>
+      </div>
+    </div>
+    <div class="port-card show">
+      <div class="port-card-inner"><div class="port-emoji">🍽️</div></div>
+      <div class="port-overlay">
+        <div class="port-tag dim">Próximamente</div>
+        <div class="port-title" style="color:#444">Restaurante</div>
+        <div class="port-meta">En producción</div>
+      </div>
+    </div>
+    <div class="port-card show">
+      <div class="port-card-inner"><div class="port-emoji">🔨</div></div>
+      <div class="port-overlay">
+        <div class="port-tag dim">Próximamente</div>
+        <div class="port-title" style="color:#444">Contratista</div>
+        <div class="port-meta">En producción</div>
+      </div>
+    </div>
+    <div class="port-card show">
+      <div class="port-card-inner"><div class="port-emoji">✂️</div></div>
+      <div class="port-overlay">
+        <div class="port-tag dim">Próximamente</div>
+        <div class="port-title" style="color:#444">Salón de Belleza</div>
+        <div class="port-meta">En producción</div>
+      </div>
+    </div>
+    <div class="port-card show">
+      <div class="port-card-inner"><div class="port-emoji">🚚</div></div>
+      <div class="port-overlay">
+        <div class="port-tag dim">Próximamente</div>
+        <div class="port-title" style="color:#444">Food Truck</div>
+        <div class="port-meta">En producción</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHOS -->
+<section id="nichos">
+  <div class="sec-eye" style="padding:80px 56px 0;color:rgba(0,0,0,.0)">·</div>
+  <div style="padding:0 56px 48px">
+    <div class="sec-eye" style="color:rgba(255,255,255,.6)">Especialización</div>
+    <h2 class="sec-h" style="color:var(--white)">NICHOS<br>QUE SERVIMOS</h2>
+  </div>
+  <div class="nichos-grid">
+    <div class="nicho">
+      <div class="nicho-icon">🏠</div>
+      <div class="nicho-name">Real Estate</div>
+      <div class="nicho-desc">Tours de propiedades, agentes y contenido educativo para compradores latinos.</div>
+      <div class="nicho-stat active">★ Activo en Colorado</div>
+    </div>
+    <div class="nicho">
+      <div class="nicho-icon">🍽️</div>
+      <div class="nicho-name">Restaurantes</div>
+      <div class="nicho-desc">Videos de platillos, ambiente del local y la historia detrás del negocio familiar.</div>
+      <div class="nicho-stat">Disponible</div>
+    </div>
+    <div class="nicho">
+      <div class="nicho-icon">🔨</div>
+      <div class="nicho-name">Contratistas</div>
+      <div class="nicho-desc">Antes y después, presentación del equipo y testimonios de clientes satisfechos.</div>
+      <div class="nicho-stat">Disponible</div>
+    </div>
+    <div class="nicho">
+      <div class="nicho-icon">✂️</div>
+      <div class="nicho-name">Salones de Belleza</div>
+      <div class="nicho-desc">Transformaciones de cabello, servicios y llamadas a reservar cita por WhatsApp.</div>
+      <div class="nicho-stat">Disponible</div>
+    </div>
+    <div class="nicho">
+      <div class="nicho-icon">🚚</div>
+      <div class="nicho-name">Food Trucks</div>
+      <div class="nicho-desc">Ubicación diaria, proceso de preparación y la personalidad detrás del negocio.</div>
+      <div class="nicho-stat">Disponible</div>
+    </div>
+    <div class="nicho">
+      <div class="nicho-icon">🏥</div>
+      <div class="nicho-name">Salud & Clínicas</div>
+      <div class="nicho-desc">Presentación de doctores, servicios y contenido educativo en español.</div>
+      <div class="nicho-stat">Disponible</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" class="sec">
+  <div class="sec-eye">Inversión</div>
+  <h2 class="sec-h">PAQUETES</h2>
+  <p class="sec-sub">Sin contratos anuales ni sorpresas. Elige el plan que va con tu negocio.</p>
+  <div class="precios-grid">
+    <div class="pc">
+      <div class="pc-pop"></div>
+      <div class="pc-name">Starter</div>
+      <div class="pc-price">$250<span>/mes</span></div>
+      <div class="pc-qty">2 videos por mes</div>
+      <ul class="pc-feats">
+        <li><span class="ck">✓</span>Grabación en tu negocio</li>
+        <li><span class="ck">✓</span>Edición + música + texto</li>
+        <li><span class="ck">✓</span>Subtítulos en español</li>
+        <li><span class="ck">✓</span>Entrega en 5 días</li>
+        <li><span class="no-ck ck">–</span><span style="color:var(--gray2)">Script incluido</span></li>
+        <li><span class="no-ck ck">–</span><span style="color:var(--gray2)">Subtítulos bilingüe</span></li>
+      </ul>
+      <a href="#contacto" class="pc-btn">Empezar →</a>
+    </div>
+    <div class="pc feat">
+      <div class="pc-pop">★ Más popular</div>
+      <div class="pc-name">Profesional</div>
+      <div class="pc-price">$550<span>/mes</span></div>
+      <div class="pc-qty">4 videos por mes</div>
+      <ul class="pc-feats">
+        <li><span class="ck">✓</span>Grabación en tu negocio</li>
+        <li><span class="ck">✓</span>Edición profesional + animaciones</li>
+        <li><span class="ck">✓</span>Script básico incluido</li>
+        <li><span class="ck">✓</span>Subtítulos ES / EN</li>
+        <li><span class="ck">✓</span>Entrega en 3 días</li>
+        <li><span class="ck">✓</span>1 ronda de revisión</li>
+      </ul>
+      <a href="#contacto" class="pc-btn">Empezar →</a>
+    </div>
+    <div class="pc">
+      <div class="pc-pop"></div>
+      <div class="pc-name">Premium</div>
+      <div class="pc-price">$900<span>/mes</span></div>
+      <div class="pc-qty">8 videos por mes</div>
+      <ul class="pc-feats">
+        <li><span class="ck">✓</span>2 sesiones de grabación</li>
+        <li><span class="ck">✓</span>Edición premium completa</li>
+        <li><span class="ck">✓</span>Scripts completos incluidos</li>
+        <li><span class="ck">✓</span>Subtítulos bilingüe</li>
+        <li><span class="ck">✓</span>Entrega en 2 días</li>
+        <li><span class="ck">✓</span>Reporte mensual métricas</li>
+      </ul>
+      <a href="#contacto" class="pc-btn">Empezar →</a>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--gray);margin-top:20px;text-align:center">
+    Video individual: <strong style="color:var(--white)">$180–$250</strong> &nbsp;·&nbsp;
+    Solo edición: <strong style="color:var(--white)">$80–$120</strong> &nbsp;·&nbsp;
+    Script sin video: <strong style="color:var(--white)">$75</strong>
+  </p>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="sec" style="padding-bottom:0">
+  <div class="sec-eye">Cómo trabajamos</div>
+  <h2 class="sec-h">DEL PRIMER<br>CONTACTO AL<br>VIDEO LISTO.</h2>
+  <p class="sec-sub">Un proceso claro de 5 pasos. Tú te enfocas en tu negocio — nosotros en tu contenido.</p>
+  <div class="proceso-list">
+    <div class="paso">
+      <div class="paso-num">01</div>
+      <div class="paso-content">
+        <div class="paso-title">Consulta gratis</div>
+        <div class="paso-desc">20 minutos para entender tu negocio, tu audiencia y tus metas. Sin costo ni compromiso.</div>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">02</div>
+      <div class="paso-content">
+        <div class="paso-title">Planeación del contenido</div>
+        <div class="paso-desc">Definimos temas, script si aplica, y coordinamos la fecha y lugar de grabación.</div>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">03</div>
+      <div class="paso-content">
+        <div class="paso-title">Sesión de grabación</div>
+        <div class="paso-desc">Llegamos con equipo completo. 60–90 minutos en tu negocio producen múltiples videos.</div>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">04</div>
+      <div class="paso-content">
+        <div class="paso-title">Edición y entrega</div>
+        <div class="paso-desc">Música, texto animado, subtítulos y tu identidad. Entrega por WhatsApp en 48–72 horas.</div>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">05</div>
+      <div class="paso-content">
+        <div class="paso-title">Listo para publicar</div>
+        <div class="paso-desc">Una ronda de ajustes incluida. Recibes el archivo optimizado para cada red social.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG CTA STRIP -->
+<div class="cta-strip">
+  <div class="cta-strip-h">
+    <span class="stroke">TU PRIMER</span><br>
+    <span class="orange">VIDEO</span><br>
+    <span class="stroke">ESTA SEMANA</span>
+  </div>
+  <a href="#contacto" class="btn-orange" style="font-size:16px;padding:18px 40px">Agendar llamada →</a>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-split">
+    <div class="contact-left">
+      <div class="dot-pattern cl-dots">
+        <script>document.currentScript.parentElement.innerHTML+='<span></span>'.repeat(100)</script>
+      </div>
+      <div class="sec-eye">¿Listo para empezar?</div>
+      <h2 class="sec-h" style="color:var(--white);margin-bottom:16px">HABLEMOS<br>HOY.</h2>
+      <p>Agenda una llamada de 20 minutos. Sin presión — solo para ver si encajamos con tu negocio.</p>
+      <div class="cbtns">
+        <a href="https://wa.me/17200000000" class="btn-white">💬 WhatsApp</a>
+        <a href="mailto:hola@verticalmarketing.com" class="btn-outline-w">Enviar email</a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="c-row">
+        <div class="c-ico">📱</div>
+        <div>
+          <div class="c-label">WhatsApp / Teléfono</div>
+          <div class="c-val">(720) 000-0000</div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📸</div>
+        <div>
+          <div class="c-label">Instagram</div>
+          <div class="c-val">@verticalmarketingdigital</div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📧</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-val">hola@verticalmarketing.com</div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📍</div>
+        <div>
+          <div class="c-label">Cobertura</div>
+          <div class="c-val">Todo Colorado · Bilingüe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo_vertical.png" alt="Vertical Marketing Digital">
+  <div class="foot-copy">© 2025 Vertical Marketing Digital · Colorado, USA</div>
+  <div class="foot-links">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>30),{passive:true});
+
+// Hamburger
+const hbg=document.getElementById('hbg'),nl=document.getElementById('navLinks');
+hbg.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+// Ticker loop
+const t=document.getElementById('ticker');
+t.innerHTML+=t.innerHTML;
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.svc,.pc,.nicho,.paso,.port-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+
+// Dot pattern generator (fallback for browsers blocking inline scripts)
+document.querySelectorAll('.dot-pattern').forEach(dp=>{
+  if(dp.children.length===0){
+    const cols=parseInt(getComputedStyle(dp).getPropertyValue('--cols'))||8;
+    const rows=6;
+    for(let i=0;i<cols*rows;i++){
+      const s=document.createElement('span');
+      dp.appendChild(s);
+    }
+  }
+});
+</script>
+</body>
+</html>
